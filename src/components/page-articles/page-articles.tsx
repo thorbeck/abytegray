@@ -1,20 +1,10 @@
-import { h } from 'embla';
+import { EmblaComponent, h } from '@thorbeck/embla';
 
-class ArticlesPage extends HTMLElement {
-  constructor() {
-    super();
-    this.attachShadow({ mode: 'open' });
-  }
+export class PageArticles extends EmblaComponent {
+  protected render() {
+    if (!this.shadowRoot) return;
 
-  connectedCallback() {
-    this.render();
-  }
-
-  render() {
-    if (this.shadowRoot) {
-      this.shadowRoot.innerHTML = '';
-      
-      const content = (
+    this.shadowRoot.replaceChildren(
         <div>
           <h1>Articles</h1>
           <p>Browse all articles:</p>
@@ -31,11 +21,6 @@ class ArticlesPage extends HTMLElement {
             <embla-link href="/about">About</embla-link>
           </nav>
         </div>
-      );
-
-      this.shadowRoot.appendChild(content);
-    }
+    );
   }
 }
-
-customElements.define('page-articles', ArticlesPage);

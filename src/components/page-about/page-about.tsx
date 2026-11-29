@@ -1,20 +1,10 @@
-import { h } from 'embla';
+import { EmblaComponent, h } from '@thorbeck/embla';
 
-class AboutPage extends HTMLElement {
-  constructor() {
-    super();
-    this.attachShadow({ mode: 'open' });
-  }
+export class PageAbout extends EmblaComponent {
+  protected render() {
+    if (!this.shadowRoot) return;
 
-  connectedCallback() {
-    this.render();
-  }
-
-  render() {
-    if (this.shadowRoot) {
-      this.shadowRoot.innerHTML = '';
-      
-      const content = (
+    this.shadowRoot.replaceChildren(
         <div>
           <h1>About</h1>
           <p>This is a demonstration of the Embla router with web components.</p>
@@ -25,11 +15,6 @@ class AboutPage extends HTMLElement {
             <embla-link href="/articles">Articles</embla-link>
           </nav>
         </div>
-      );
-
-      this.shadowRoot.appendChild(content);
-    }
+    );
   }
 }
-
-customElements.define('page-about', AboutPage);

@@ -1,20 +1,10 @@
-import { h } from 'embla';
+import { EmblaComponent, h } from '@thorbeck/embla';
 
-class HomePage extends HTMLElement {
-  constructor() {
-    super();
-    this.attachShadow({ mode: 'open' });
-  }
+export class PageHome extends EmblaComponent {
+  protected render() {
+    if (!this.shadowRoot) return;
 
-  connectedCallback() {
-    this.render();
-  }
-
-  render() {
-    if (this.shadowRoot) {
-      this.shadowRoot.innerHTML = '';
-      
-      const content = (
+    this.shadowRoot.replaceChildren(
         <div>
           <h1>Home Page</h1>
           <p>Welcome to Abytegray - A modern web component blog</p>
@@ -27,11 +17,6 @@ class HomePage extends HTMLElement {
             <embla-link href="/article/123">Sample Article</embla-link>
           </nav>
         </div>
-      );
-
-      this.shadowRoot.appendChild(content);
-    }
+    );
   }
 }
-
-customElements.define('page-home', HomePage);

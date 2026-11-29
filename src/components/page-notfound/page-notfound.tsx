@@ -1,20 +1,10 @@
-import { h } from 'embla';
+import { EmblaComponent, h } from '@thorbeck/embla';
 
-class NotFoundPage extends HTMLElement {
-  constructor() {
-    super();
-    this.attachShadow({ mode: 'open' });
-  }
+export class PageNotfound extends EmblaComponent {
+  protected render() {
+    if (!this.shadowRoot) return;
 
-  connectedCallback() {
-    this.render();
-  }
-
-  render() {
-    if (this.shadowRoot) {
-      this.shadowRoot.innerHTML = '';
-      
-      const content = (
+    this.shadowRoot.replaceChildren(
         <div>
           <h1>404 - Page Not Found</h1>
           <p>The page you're looking for doesn't exist.</p>
@@ -23,11 +13,6 @@ class NotFoundPage extends HTMLElement {
             <embla-link href="/">Go Home</embla-link>
           </nav>
         </div>
-      );
-
-      this.shadowRoot.appendChild(content);
-    }
+    );
   }
 }
-
-customElements.define('page-notfound', NotFoundPage);

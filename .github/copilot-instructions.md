@@ -3,13 +3,14 @@
 ## Project Overview
 Personal blog/web app built with vanilla web components. No frameworks, no build complexity—just modern web standards.
 
-**Uses Embla library** for JSX factory and type definitions (see embla project for library details).
+**Uses @thorbeck/embla** for JSX, component lifecycle, registration, reset
+styles, and routing.
 
 ## Core Technology Stack
 - **Build Tool:** Vite 7.x (dev server with HMR)
 - **Language:** TypeScript + TSX (strict mode, ES2020 target)
 - **Components:** Native Web Components with Shadow DOM + TSX syntax
-- **JSX Library:** Embla (custom JSX factory, linked via npm workspace)
+- **JSX Library:** `@thorbeck/embla` custom JSX factory
 - **Styling:** CSS Modules (`.module.css`) with CSS custom properties
 - **Deployment Target:** Static site (GitHub Pages)
 - **Browser Support:** Modern browsers only (Chrome 90+, Firefox 88+, Safari 14+, Edge 90+)
@@ -21,10 +22,11 @@ Personal blog/web app built with vanilla web components. No frameworks, no build
 
 ### ✅ Always Use
 - Native `HTMLElement` class extensions
-- `customElements.define()` for registration
-- Shadow DOM (`this.attachShadow({ mode: 'open' })`)
+- `EmblaComponent` for components that render in a shadow root
+- `embla.register(ComponentName)` for one-time application registration
+- Open Shadow DOM through `EmblaComponent`
 - TSX syntax for HTML rendering (from Embla library)
-- `import { h, Fragment } from 'embla'` for JSX factory
+- `import { EmblaComponent, h, Fragment } from '@thorbeck/embla'` where needed
 - CSS custom properties for theming/variables
 - Vanilla CSS with CSS Modules for scoping
 
@@ -43,65 +45,43 @@ src/
   components/
     component-name.tsx         # Component logic with TSX
     component-name.module.css  # Scoped styles
-  jsx.d.ts                     # JSX type definitions (imports from embla)
   index.ts                     # Entry point, registers all components
 index.html                     # HTML entry for Vite
-old/                          # IGNORE - legacy code, not current implementation
 ```
 
 ## Component Pattern
 ```tsx
-import { h } from 'embla';
+import { EmblaComponent, h, embla } from '@thorbeck/embla';
 import styles from './component-name.module.css?inline';
 
 // Create stylesheet once, shared across all instances
 const sheet = new CSSStyleSheet();
 sheet.replaceSync(styles);
 
-export class ComponentName extends HTMLElement {
+export class ComponentName extends EmblaComponent {
   constructor() {
-    super();
-    this.attachShadow({ mode: 'open' });
+    super([sheet]);
   }
   
-  connectedCallback() {
-    this.render();
-  }
-  
-  render() {
+  protected render(): void {
     if (!this.shadowRoot) return;
     
     const value = this.getAttribute('attribute-name') || 'default';
     
-    // Clear shadow root
-    this.shadowRoot.innerHTML = '';
-    
-    // Adopt the shared stylesheet (efficient, reused across all instances)
-    this.shadowRoot.adoptedStyleSheets = [sheet];
-    
-    const contentEl = (
+    this.shadowRoot.replaceChildren(
       <div className="component-name">
         <p>{value}</p>
         <slot></slot>
       </div>
     );
-    
-    // Append to shadow root
-    this.shadowRoot.appendChild(contentEl);
   }
   
-  static get observedAttributes() {
+  static get observedAttributes(): readonly string[] {
     return ['attribute-name'];
-  }
-  
-  attributeChangedCallback(name: string, oldValue: string, newValue: string) {
-    if (oldValue !== newValue) {
-      this.render();
-    }
   }
 }
 
-customElements.define('component-name', ComponentName);
+embla.register(ComponentName);
 ```
 
 ## Styling Guidelines

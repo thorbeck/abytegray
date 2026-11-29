@@ -1,32 +1,16 @@
-import { h } from 'embla';
+import { EmblaComponent, h } from '@thorbeck/embla';
 
-class ArticlePage extends HTMLElement {
-  static get observedAttributes() {
+export class PageArticle extends EmblaComponent {
+  static get observedAttributes(): readonly string[] {
     return ['id'];
   }
 
-  constructor() {
-    super();
-    this.attachShadow({ mode: 'open' });
-  }
-
-  connectedCallback() {
-    this.render();
-  }
-
-  attributeChangedCallback(_name: string, oldValue: string, newValue: string) {
-    if (oldValue !== newValue) {
-      this.render();
-    }
-  }
-
-  render() {
+  protected render() {
     const articleId = this.getAttribute('id') || 'unknown';
-    
-    if (this.shadowRoot) {
-      this.shadowRoot.innerHTML = '';
-      
-      const content = (
+
+    if (!this.shadowRoot) return;
+
+    this.shadowRoot.replaceChildren(
         <div>
           <h1>Article {articleId}</h1>
           <p>This is article number {articleId}. The ID was extracted from the URL route parameter.</p>
@@ -45,11 +29,6 @@ class ArticlePage extends HTMLElement {
             <embla-link href="/about">About</embla-link>
           </nav>
         </div>
-      );
-
-      this.shadowRoot.appendChild(content);
-    }
+    );
   }
 }
-
-customElements.define('page-article', ArticlePage);
