@@ -1,4 +1,4 @@
-import { h } from 'embla';
+import { h } from '@thorbeck/embla';
 import styleComponent from '../components.module.css?inline';
 import styles from './app-card.module.css?inline';
 

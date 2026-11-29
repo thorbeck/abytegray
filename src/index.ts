@@ -1,8 +1,8 @@
 // Import reset CSS from embla (optional)
-import 'embla/reset.css';
+import '@thorbeck/embla/reset.css';
 
 // Import router components from embla
-import 'embla';
+import '@thorbeck/embla';
 
 // Import and register all components
 import './components/app-card/app-card.tsx';

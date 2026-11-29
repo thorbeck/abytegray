@@ -1,4 +1,4 @@
-import { h } from 'embla';
+import { h } from '@thorbeck/embla';
 
 class ArticlesPage extends HTMLElement {
   constructor() {

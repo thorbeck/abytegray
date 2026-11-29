@@ -3,7 +3,7 @@
 ## Project Overview
 Personal blog/web app built with vanilla web components. No frameworks, no build complexity—just modern web standards.
 
-**Uses Embla library** for JSX factory and type definitions (see embla project for library details).
+**Uses @thorbeck/embla library** for JSX factory and type definitions.
 
 ## Core Technology Stack
 - **Build Tool:** Vite 7.x (dev server with HMR)
@@ -24,7 +24,7 @@ Personal blog/web app built with vanilla web components. No frameworks, no build
 - `customElements.define()` for registration
 - Shadow DOM (`this.attachShadow({ mode: 'open' })`)
 - TSX syntax for HTML rendering (from Embla library)
-- `import { h, Fragment } from 'embla'` for JSX factory
+- `import { h, Fragment } from '@thorbeck/embla'` for JSX factory
 - CSS custom properties for theming/variables
 - Vanilla CSS with CSS Modules for scoping
 
@@ -43,15 +43,14 @@ src/
   components/
     component-name.tsx         # Component logic with TSX
     component-name.module.css  # Scoped styles
-  jsx.d.ts                     # JSX type definitions (imports from embla)
+  jsx.d.ts                     # JSX type definitions (imports from @thorbeck/embla)
   index.ts                     # Entry point, registers all components
 index.html                     # HTML entry for Vite
-old/                          # IGNORE - legacy code, not current implementation
 ```
 
 ## Component Pattern
 ```tsx
-import { h } from 'embla';
+import { h } from '@thorbeck/embla';
 import styles from './component-name.module.css?inline';
 
 // Create stylesheet once, shared across all instances

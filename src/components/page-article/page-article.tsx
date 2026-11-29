@@ -1,4 +1,4 @@
-import { h } from 'embla';
+import { h } from '@thorbeck/embla';
 
 class ArticlePage extends HTMLElement {
   static get observedAttributes() {
