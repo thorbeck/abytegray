@@ -1,6 +1,6 @@
 import { EmblaComponent, h } from '@thorbeck/embla';
 
-export class ArticlePage extends EmblaComponent {
+export class PageArticle extends EmblaComponent {
   static get observedAttributes(): readonly string[] {
     return ['id'];
   }

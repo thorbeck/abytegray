@@ -1,6 +1,6 @@
 import { EmblaComponent, h } from '@thorbeck/embla';
 
-export class NotFoundPage extends EmblaComponent {
+export class PageNotfound extends EmblaComponent {
   protected render() {
     if (!this.shadowRoot) return;
 

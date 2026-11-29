@@ -1,6 +1,6 @@
 import { EmblaComponent, h } from '@thorbeck/embla';
 
-export class HomePage extends EmblaComponent {
+export class PageHome extends EmblaComponent {
   protected render() {
     if (!this.shadowRoot) return;
 
